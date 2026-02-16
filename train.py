@@ -24,6 +24,7 @@ def parse_args():
     parser.add_argument("--log-interval", type=int, default=500, help="Log interval (steps)")
     parser.add_argument("--output-dir", type=str, default="output", help="Output directory")
     parser.add_argument("--datasets", nargs="+", default=["mit", "imagenet"], choices=["mit", "imagenet"], help="List of datasets to use")
+    parser.add_argument("--save-every", type=int, default=5, help="Save checkpoint every N epochs")
     return parser.parse_args()
 
 def train_epoch(model, loader, optimizer, loss_fn, device, epoch, global_step, args, loss_history):
@@ -100,6 +101,16 @@ def main():
             print(f"Training on {name}...")
             global_step = train_epoch(model, loader, optimizer, loss_fn, device, epoch, global_step, args, loss_history)
             
+        if epoch % args.save_every == 0:
+            checkpoint_path = os.path.join(args.output_dir, f"checkpoint_epoch_{epoch}.pth")
+            torch.save({
+                'epoch': epoch,
+                'model_state_dict': model.state_dict(),
+                'optimizer_state_dict': optimizer.state_dict(),
+                'loss': loss_history[-1] if loss_history else None,
+            }, checkpoint_path)
+            print(f"Saved checkpoint to {checkpoint_path}")
+
     print("Training complete.")
 
 if __name__ == "__main__":
