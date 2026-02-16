@@ -1,0 +1,10 @@
+numpy
+omegaconf
+segment-anything
+torch
+torchvision
+tqdm
+triton
+xformers
+matplotlib
+torchmetrics

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Checkpoints & Data
+*.pth
+*.pt
+*.ckpt
+data/
+!data/*.py
+checkpoints/
+
+# Output & Logs
+output/
+logs/
+wandb/
+runs/
+*.log
+
+# IDEs
+.idea/
+.vscode/
+.DS_Store
+
+# Virtual Env
+venv/
+env/
